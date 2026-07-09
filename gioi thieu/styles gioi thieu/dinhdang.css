@@ -1,0 +1,1726 @@
+﻿@charset "utf-8";
+/* CSS Document */
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f8f9fa;
+        }
+
+        /* TOP BAR */
+        .topbar {
+            background: #e60012; /* MĂ u Ä‘á» LEGO */
+            color: white;
+            text-align: center;
+            padding: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* HEADER */
+        header {
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 70px;
+            box-shadow: 0 2px 10px rgba(0,0,0,.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo img {
+            width: 50px;
+            margin-right: 10px;
+            border-radius: 8px;
+        }
+
+        .logo h2 {
+            color: #e60012;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        /* MENU */
+        nav a {
+            text-decoration: none;
+            margin: 15px;
+            color: #222;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 14px;
+            /* ÄĂƒ CHá»ˆNH Sá»¬A: ThĂªm padding vĂ  bo gĂ³c nháº¹ Ä‘á»ƒ khi hover cĂ³ ná»n bao quanh Ä‘áº¹p máº¯t */
+            padding: 6px 2px;
+            border-radius: 4px;
+            /* TÄƒng hiá»‡u á»©ng transition tá»« 0.3s lĂªn all 0.3s mÆ°á»£t mĂ  hÆ¡n */
+            transition: all 0.3s ease; 
+        }
+
+        /* ÄĂƒ CHá»ˆNH Sá»¬A: Hover mÆ°á»£t mĂ , dá»‹u nháº¹ máº¯t thay cho mĂ u vĂ ng chĂ³i cÅ© */
+        nav a:hover {
+            background-color: #f5f5f5; /* Ná»n xĂ¡m cá»±c nháº¡t, sang trá»ng vĂ  dá»‹u máº¯t */
+            color: #e60012;            /* Chá»¯ chuyá»ƒn Ä‘á» thÆ°Æ¡ng hiá»‡u Ä‘á»“ng bá»™ vá»›i website */
+        }
+
+        .icons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 22px;
+        }
+
+        /* KHU Vá»°C TĂŒM KIáº¾M */
+        .search-container {
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: #f1f1f1;
+            border-radius: 20px;
+            padding: 5px 15px;
+            border: 1px solid #ccc;
+        }
+
+        .search-container input {
+            border: none;
+            background: transparent;
+            outline: none;
+            font-size: 14px;
+            width: 150px;
+            transition: width 0.4s ease;
+        }
+
+        .search-container input:focus {
+            width: 160px;
+        }
+
+        .search-container i {
+            color: #555;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .search-container i:hover {
+            color: #e60012;
+        }
+
+        .cart {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: #ffcf00;
+            color: #000;
+            font-weight: bold;
+            font-size: 12px;
+            padding: 2px 6px;
+            border-radius: 50%;
+        }
+
+        .login-btn {
+            background: #e60012;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            background: #b3000e;
+        }
+
+ @keyframes highlightProduct {
+            0% { transform: scale(1); box-shadow: 0 5px 15px rgba(0,0,0,.08); }
+            50% { transform: scale(1.08); box-shadow: 0 0 25px #ffcf00; border-color: #ffcf00; }
+            100% { transform: scale(1); box-shadow: 0 5px 15px rgba(0,0,0,.08); }
+        }
+
+        .card {
+            background: white;
+            width: 280px;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,.08);
+            transition: .4s;
+            border: 1px solid #efefef;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,.15);
+        }
+
+        .card img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            background: #fdfdfd;
+        }
+
+        .content {
+            padding: 20px;
+        }
+
+        .content h3 {
+            margin-bottom: 10px;
+            font-size: 17px;
+            color: #222;
+            height: 44px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            line-height: 1.3;
+        }
+
+        .price {
+            font-size: 20px;
+            font-weight: 800;
+            color: #e60012;
+            margin: 10px 0;
+        }
+
+        .buy {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            background: #222;
+            color: white;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .buy:hover {
+            background: #e60012;
+        }
+
+        /* GIá» HĂ€NG MODAL POPUP */
+        .cart-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .cart-popup {
+            background: white;
+            width: 90%;
+            max-width: 550px;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            position: relative;
+            max-height: 80vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .close-cart {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #665;
+        }
+
+        .close-cart:hover {
+            color: #e60012;
+        }
+
+        .cart-popup h2 {
+            margin-bottom: 20px;
+            color: #222;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .cart-items-list {
+            overflow-y: auto;
+            flex: 1;
+            margin-bottom: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item-info h4 {
+            font-size: 16px;
+            color: #222;
+        }
+
+        .cart-item-info p {
+            color: #e60012;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .delete-btn {
+            background: none;
+            border: none;
+            color: #999;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.2s;
+        }
+
+        .delete-btn:hover {
+            color: #e60012;
+        }
+
+        .cart-total {
+            font-size: 18px;
+            font-weight: bold;
+            text-align: right;
+            margin-bottom: 15px;
+            color: #222;
+        }
+
+        .cart-total span {
+            color: #e60012;
+            font-size: 22px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: #e60012;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .checkout-btn:hover {
+            background: #b3000e;
+        }
+        
+		/* --- CSS RIĂNG PHáº¦N KHá»I GIá»I THIá»†U á» GIá»®A --- */
+		.lego-about-section {
+			background-color: #f8f9fa;
+			padding: 60px 8%;
+		}
+		.lego-about-container {
+			max-width: 1100px;
+			margin: 0 auto;
+		}
+		.lego-about-row {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 50px;
+			margin-bottom: 50px;
+			flex-wrap: wrap;
+		}
+		.lego-about-col {
+			flex: 1;
+			min-width: 320px;
+		}
+		.lego-badge {
+			font-size: 11px;
+			font-weight: bold;
+			color: #ffffff;
+			background-color: #111111;
+			padding: 4px 10px;
+			border-radius: 3px;
+			letter-spacing: 1px;
+			display: inline-block;
+			margin-bottom: 15px;
+		}
+		.lego-title {
+			font-size: 34px;
+			font-weight: bold;
+			color: #111111;
+			line-height: 1.3;
+			margin-bottom: 15px;
+		}
+		.text-red {
+			color: #e60012;
+		}
+		.lego-line {
+			width: 60px;
+			height: 4px;
+			background-color: #ffcf00;
+			margin-bottom: 25px;
+			border-radius: 2px;
+		}
+		.lego-about-col p {
+			font-size: 15px;
+			color: #444444;
+			line-height: 1.7;
+			margin-bottom: 15px;
+			text-align: justify;
+		}
+		.lego-about-col p.paragraph-highlight {
+			font-size: 17px;
+			color: #111111;
+			font-weight: bold;
+		}
+		.lego-image-box {
+			position: relative;
+			display: inline-block;
+			width: 100%;
+			max-width: 420px;
+			margin: 0 auto;
+			perspective: 1000px;
+			transform-style: preserve-3d;
+			padding: 15px;
+		}
+		.lego-image-box::before {
+			content: '';
+			position: absolute;
+			z-index: 0;
+			top: 15px;
+			left: 15px;
+			right: -15px;
+			bottom: -15px;
+			width: auto;
+			height: auto;
+			background-color: #ffcf00;
+			border-radius: 12px;
+			border: none;
+			box-shadow: 
+				0 8px 16px rgba(0,0,0,0.15),
+				0 2px 4px rgba(0,0,0,0.1);
+			transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+			display: none;
+		}
+		.lego-gif {
+			position: relative;
+			z-index: 1;
+			width: 100%;
+			height: auto;
+			border-radius: 12px;
+			box-shadow: 
+				0 15px 35px rgba(0,0,0,0.2),
+				0 5px 15px rgba(0,0,0,0.15);
+			border: 3px solid #111111;
+			display: block;
+			transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+		}
+
+		.lego-image-box:hover .lego-gif {
+			transform: translateY(-8px) translateZ(0);
+			box-shadow: 
+				0 25px 50px rgba(0,0,0,0.3),
+				0 8px 20px rgba(0,0,0,0.25);
+		}
+
+		.lego-image-box:hover::before {
+			box-shadow: 
+				0 12px 24px rgba(0,0,0,0.2),
+				0 4px 8px rgba(0,0,0,0.15);
+		}
+
+		/* Khá»‘i 3 cá»™t cam káº¿t */
+		.lego-commitments {
+			display: flex;
+			gap: 20px;
+			justify-content: space-between;
+			flex-wrap: wrap;
+		}
+		.commit-card {
+			background-color: #ffffff;
+			border: 1px solid #e1e1e1;
+			border-radius: 8px;
+			padding: 25px 20px;
+			flex: 1;
+			min-width: 280px;
+			text-align: center;
+			transition: all 0.3s ease;
+			box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+		}
+		.commit-icon {
+			font-size: 28px;
+			color: #e60012;
+			margin-bottom: 12px;
+		}
+		.commit-card h3 {
+			font-size: 17px;
+			font-weight: bold;
+			color: #111111;
+			margin-bottom: 8px;
+		}
+		.commit-card p {
+			font-size: 13.5px;
+			color: #666666;
+			line-height: 1.6;
+		}
+		.commit-card:hover {
+			border-color: #ffcf00;
+			transform: translateY(-2px);
+		}
+	
+/* ==========================================================================
+   CSS Há»† THá»NG GIá»I THIá»†U DOANH NGHIá»†P CAO Cáº¤P (ABOUT SECTION)
+   ========================================================================== */
+
+.lego-about-section {
+    padding: 80px 0;
+    background-color: #ffffff;
+    overflow: hidden;
+}
+
+.lego-about-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- Khá»‘i 1: Bá»‘ cá»¥c hĂ ng tá»•ng quan --- */
+.lego-about-row {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    margin-bottom: 70px;
+}
+
+.lego-about-col {
+    flex: 1;
+    min-width: 300px;
+}
+
+.lego-badge {
+    display: inline-block;
+    background-color: rgba(230, 0, 18, 0.08);
+    color: #e60012;
+    padding: 6px 16px;
+    font-size: 12px;
+    font-weight: 800;
+    border-radius: 4px;
+    letter-spacing: 1.5px;
+    margin-bottom: 15px;
+}
+
+.lego-title {
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.3;
+    color: #222222;
+}
+
+.text-red {
+    color: #e60012;
+}
+
+.lego-line {
+    width: 60px;
+    height: 4px;
+    background-color: #ffcf00; /* VĂ ng LEGO */
+    margin: 20px 0 25px 0;
+    border-radius: 2px;
+}
+
+.lego-about-col p {
+    font-size: 15px;
+    color: #555555;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.paragraph-highlight {
+    font-size: 17px !important;
+    color: #111111 !important;
+    font-weight: 500;
+}
+
+/* Khung bá»c GIF/áº¢nh bĂªn pháº£i */
+.lego-image-box {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    background-color: #f5f5f5;
+}
+
+.lego-gif {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.lego-image-box:hover .lego-gif {
+    transform: scale(1.03);
+}
+
+/* --- Khá»‘i 2: Táº§m nhĂ¬n & Sá»© má»‡nh --- */
+.lego-vision-mission {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 70px;
+}
+
+.vm-card {
+    flex: 1;
+    background-color: #f9f9f9;
+    border-left: 4px solid #e60012;
+    padding: 30px;
+    border-radius: 0 12px 12px 0;
+    transition: all 0.3s ease;
+}
+
+.vm-card:hover {
+    transform: translateY(-4px);
+    background-color: #ffffff;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+.vm-icon {
+    font-size: 28px;
+    color: #e60012;
+    margin-bottom: 15px;
+}
+
+.vm-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #222222;
+    margin-bottom: 10px;
+}
+
+.vm-card p {
+    font-size: 14px;
+    color: #666666;
+    line-height: 1.6;
+}
+
+/* --- Khá»‘i 3: Báº£ng con sá»‘ thá»‘ng kĂª --- */
+.lego-stats-bar {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background: linear-gradient(135deg, #222222, #111111);
+    color: #ffffff;
+    padding: 40px 20px;
+    border-radius: 16px;
+    margin-bottom: 70px;
+    border-bottom: 4px solid #ffcf00;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-item h2 {
+    font-size: 40px;
+    font-weight: 800;
+    color: #ffcf00;
+    margin-bottom: 5px;
+}
+
+.stat-item p {
+    font-size: 13px;
+    color: #cccccc;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* --- Khá»‘i 4: Ba cam káº¿t vĂ ng --- */
+.lego-commitments {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.commit-card {
+    background-color: #ffffff;
+    border: 1px solid #eeeeee;
+    padding: 35px 25px;
+    border-radius: 12px;
+    text-align: center;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.commit-card:hover {
+    transform: translateY(-6px);
+    border-color: #ffcf00;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+}
+
+.commit-icon {
+    width: 60px;
+    height: 60px;
+    background-color: rgba(25ff, 207, 0, 0.1);
+    color: #e60012;
+    font-size: 24px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 20px auto;
+    transition: all 0.3s ease;
+}
+
+.commit-card:hover .commit-icon {
+    background-color: #e60012;
+    color: #ffffff;
+}
+
+.commit-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #222222;
+    margin-bottom: 12px;
+}
+
+.commit-card p {
+    font-size: 14px;
+    color: #666666;
+    line-height: 1.6;
+}
+
+/* --- Tá»‘i Æ°u hiá»ƒn thá»‹ Ä‘iá»‡n thoáº¡i & mĂ¡y tĂ­nh báº£ng (Responsive) --- */
+@media (max-width: 992px) {
+    .lego-about-row {
+        flex-direction: column;
+        gap: 35px;
+    }
+    .lego-vision-mission {
+        flex-direction: column;
+    }
+    .lego-stats-bar {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+}
+
+@media (max-width: 576px) {
+    .lego-title {
+        font-size: 28px;
+    }
+    .lego-stats-bar {
+        grid-template-columns: 1fr;
+    }
+}
+		/* FOOTER */
+        footer {
+            background: #111;
+            color: white;
+            text-align: center;
+            padding: 35px;
+            margin-top: 50px;
+            line-height: 1.8;
+        }
+
+        footer a {
+            color: #ffcf00;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+		.products-wrapper {
+			background-color: #f1f3f5;
+			padding: 40px 0;
+			border-top: 4px solid #e60012;
+			border-bottom: 4px solid #e60012;
+		}
+		.main-products-title {
+			text-align: center;
+			font-size: 36px;
+			color: #e60012;
+			font-weight: 900;
+			margin-bottom: 10px;
+		}
+		.sub-product-sec {
+			padding: 20px 8% 40px 8% !important;
+		}
+		.sub-title {
+			font-size: 24px;
+			color: #333;
+			border-left: 6px solid #ffcf00;
+			padding-left: 15px;
+			margin-bottom: 25px;
+			text-transform: uppercase;
+			font-weight: bold;
+		}
+/* Äá»‹nh dáº¡ng tá»•ng thá»ƒ Footer */
+.footer-container {
+    background-color: #1a1a1a;
+    color: #ffffff;
+    padding: 40px 5% 20px 5%;
+    font-family: Arial, sans-serif;
+    margin-top: 30px;
+}
+
+/* Chia cá»™t footer báº±ng Flexbox */
+.footer-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.footer-column {
+    flex: 1;
+	text-align: left;
+    min-width: 250px; /* Äáº£m báº£o hiá»ƒn thá»‹ tá»‘t trĂªn Ä‘iá»‡n thoáº¡i */
+}
+
+.footer-column h3 {
+    color: #ffd700; /* MĂ u vĂ ng thÆ°Æ¡ng hiá»‡u Lego */
+    font-size: 18px;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #ffd700;
+    padding-bottom: 5px;
+    display: inline-block;
+}
+
+.footer-column.qr-col{
+	text-align: right;
+}
+
+.footer-column.map-col{
+	text-align:center;
+}
+
+/* Danh sĂ¡ch thĂ´ng tin liĂªn há»‡ */
+.contact-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.contact-list li {
+    margin-bottom: 10px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.contact-list i {
+    color: #ffd700;
+    margin-right: 8px;
+    width: 18px;
+}
+
+.contact-list a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.contact-list a:hover {
+    text-decoration: underline;
+    color: #ffd700;
+}
+
+/* Äá»‹nh dáº¡ng MĂ£ QR */
+.qr-code-wrapper {
+    margin-top: 10px;
+}
+.qr-img {
+    width: 120px;
+    height: 120px;
+    border: 4px solid #fff;
+    border-radius: 5px;
+}
+.qrzalo-img {
+    width: 120px;
+    height: 120px;
+    border: 4px solid #fff;
+    border-radius: 5px;
+    margin-left: 20px;
+}
+/* Äá»‹nh dáº¡ng Báº£n Ä‘á»“ */
+.google-map {
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    width: 500px;
+}
+
+/* DĂ²ng báº£n quyá»n dÆ°á»›i cĂ¹ng */
+.footer-bottom {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 15px;
+    border-top: 1px solid #333;
+    font-size: 13px;
+    color: #bbb;
+}
+
+		/* RESPONSIVE TRĂN DI Äá»˜NG */
+		@media (max-width: 992px) {
+			header { padding: 15px 30px; }
+			.lego-about-row { flex-direction: column; gap: 40px; }
+			.text-col { text-align: center; }
+			.lego-line { margin: 0 auto 25px auto; }
+			.lego-about-col p { text-align: center; }
+			.img-col { display: flex; justify-content: center; }
+			nav { display: none; }
+		}
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #e60012;
+    color: white;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    border: 2px solid white;
+    transition: all 0.3s ease;
+    
+    /* Äáº£m báº£o z-index cá»±c cao Ä‘á»ƒ khĂ´ng bá»‹ banner hay card sáº£n pháº©m che máº¥t */
+    z-index: 9999 !important; 
+    
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    background-color: #ffcf00;
+    color: black;
+    transform: scale(1.1);
+}
+.chatbot-container {
+    position: fixed;
+    bottom: 90px;
+    right: 30px;
+    z-index: 1000;
+    font-family: Arial, sans-serif;
+}
+
+/* NĂºt bong bĂ³ng chat */
+.chatbot-toggle {
+    width: 60px;
+    height: 60px;
+    background: #e60012;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 26px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    transition: transform 0.3s, background 0.3s;
+    position: relative;
+}
+
+.chatbot-toggle:hover {
+    transform: scale(1.1);
+    background: #ffcf00;
+    color: #000;
+}
+
+.chat-badge {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    background: #00bfff;
+    color: white;
+    font-size: 11px;
+    padding: 3px 7px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+/* Há»™p thoáº¡i chat */
+.chat-box {
+    position: absolute;
+    bottom: 75px;
+    right: 0;
+    width: 330px;
+    height: 430px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: scale(0);
+    transform-origin: bottom right;
+    transition: transform 0.3s ease-in-out;
+}
+
+.chat-box.open {
+    transform: scale(1);
+}
+
+/* Header cá»§a há»™p chat */
+.chat-header {
+    background: #000;
+    color: white;
+    padding: 12px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.bot-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.bot-avatar {
+    font-size: 24px;
+}
+
+.chat-header h4 {
+    margin: 0;
+    font-size: 15px;
+    color: #ffcf00;
+}
+
+.chat-header p {
+    margin: 0;
+    font-size: 11px;
+    color: #bbb;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.online-dot {
+    width: 7px;
+    height: 7px;
+    background: #2ecc71;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.close-chat {
+    font-size: 24px;
+    cursor: pointer;
+    color: #aaa;
+    transition: color 0.2s;
+}
+
+.close-chat:hover {
+    color: white;
+}
+
+/* Khung ná»™i dung tin nháº¯n */
+.chat-content {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    background: #f7f9fa;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.message {
+    max-width: 80%;
+    padding: 10px 14px;
+    border-radius: 15px;
+    font-size: 13.5px;
+    line-height: 1.4;
+    word-wrap: break-word;
+}
+
+.bot-msg {
+    background: #e8e8e8;
+    color: #333;
+    align-self: flex-start;
+    border-top-left-radius: 2px;
+}
+
+.user-msg {
+    background: #00bfff;
+    color: white;
+    align-self: flex-end;
+    border-top-right-radius: 2px;
+}
+
+/* Khung nháº­p liá»‡u phĂ­a dÆ°á»›i */
+.chat-footer {
+    padding: 10px;
+    border-top: 1px solid #eee;
+    display: flex;
+    gap: 8px;
+    background: white;
+}
+
+.chat-footer input {
+    flex: 1;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    outline: none;
+    font-size: 13px;
+}
+
+.chat-footer button {
+    background: #e60012;
+    color: white;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.chat-footer button:hover {
+    background: #ffcf00;
+    color: black;
+}
+/* --- Cá»¥m tĂ i khoáº£n gĂ³c trĂªn hiá»ƒn thá»‹ Avatar + TĂªn --- */
+.header-account-nav {
+    position: relative;
+    display: inline-block;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.account-zone {
+    display: flex;
+    align-items: center;
+}
+
+.nav-login-btn {
+    text-decoration: none;
+    color: #334155;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 8px 16px;
+    border-radius: 20px;
+    transition: all 0.2s;
+}
+.nav-login-btn:hover {
+    background-color: #f1f5f9;
+    color: #e53e3e;
+}
+
+/* Khung bá»c Avatar vĂ  TĂªn thĂ nh viĂªn */
+.user-profile-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 30px; /* Táº¡o bo trĂ²n dáº¹t sang trá»ng */
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.user-profile-toggle:hover {
+    background: #edf2f7;
+    border-color: #cbd5e0;
+}
+
+/* Äá»‹nh hĂ¬nh vĂ²ng trĂ²n Avatar nhá» á»Ÿ gĂ³c */
+.user-avatar-mini {
+    width: 28px;
+    height: 28px;
+    background: #e53e3e; /* MĂ u Ä‘á» Lego */
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    box-shadow: 0 2px 6px rgba(229, 62, 62, 0.3);
+}
+
+.user-name-mini {
+    font-size: 14px;
+    font-weight: 600;
+    color: #2d3748;
+    max-width: 120px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; /* Tá»± Ä‘á»™ng thĂªm dáº¥u ... náº¿u tĂªn quĂ¡ dĂ i */
+}
+
+.arrow-icon {
+    font-size: 10px;
+    color: #718096;
+    transition: transform 0.2s;
+}
+
+/* Menu Dropdown Ä‘á»• xuá»‘ng */
+.account-dropdown-menu {
+    position: absolute;
+    top: 110%;
+    right: 0;
+    background: #ffffff;
+    min-width: 180px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    border: 1px solid #edf2f7;
+    list-style: none;
+    padding: 6px 0;
+    margin: 0;
+    display: none; /* áº¨n máº·c Ä‘á»‹nh */
+    z-index: 999;
+    animation: slideDown 0.2s ease;
+}
+
+.account-dropdown-menu.show {
+    display: block; /* Hiá»‡n khi tÆ°Æ¡ng tĂ¡c */
+}
+
+.account-dropdown-menu li a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    color: #4a5568;
+    font-size: 13.5px;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.account-dropdown-menu li a:hover {
+    background-color: #f7fafc;
+    color: #e53e3e;
+}
+
+.account-dropdown-menu li a i {
+    width: 16px;
+    color: #a0aec0;
+}
+
+.dropdown-divider {
+    border: 0;
+    border-top: 1px solid #edf2f7;
+    margin: 6px 0;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================================================
+   SIÊU NÂNG CẤP GIAO DIỆN GIỎ HÀNG CENTER WIDE (ĐỒNG BỘ VIP)
+   ========================================================================= */
+
+/* Backdrop overlay */
+.cart-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(8px);
+    z-index: 3000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.cart-modal.show {
+    display: flex;
+}
+
+/* Centered & Wide Card Popup */
+.cart-popup {
+    background: #ffffff;
+    width: 100%;
+    max-width: 680px;
+    max-height: 85vh;
+    border-radius: 20px;
+    padding: 35px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-sizing: border-box;
+    animation: scaleCenterIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes scaleCenterIn {
+    from {
+        transform: scale(0.95);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Close Button modern */
+.close-cart {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    font-size: 20px;
+    cursor: pointer;
+    color: #64748b;
+    transition: all 0.2s ease;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.close-cart:hover {
+    color: #e60012;
+    background: #fee2e2;
+    transform: rotate(90deg);
+}
+
+/* Header style */
+.cart-popup h2 {
+    font-size: 20px;
+    font-weight: 800;
+    margin: 0 0 25px 0;
+    color: #0f172a;
+    border-bottom: 2px solid #f1f5f9;
+    padding-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cart-popup h2 i {
+    color: #e60012;
+}
+
+/* Scrollable items list */
+.cart-items-list {
+    overflow-y: auto;
+    flex: 1;
+    margin-bottom: 20px;
+    padding-right: 5px;
+    min-height: 150px;
+}
+
+/* Scrollbar styling for a cleaner look */
+.cart-items-list::-webkit-scrollbar {
+    width: 6px;
+}
+.cart-items-list::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 3px;
+}
+.cart-items-list::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+}
+.cart-items-list::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Card Item design with images (Horizontal layout) */
+.cart-item-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+    border: 1px solid #f1f5f9;
+    border-radius: 12px;
+    background: #ffffff;
+    margin-bottom: 12px;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    gap: 15px;
+}
+
+.cart-item-card:hover {
+    border-color: #e2e8f0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.cart-item-img {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #f8fafc;
+    border: 1px solid #f1f5f9;
+    flex-shrink: 0;
+}
+
+.cart-item-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.cart-item-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1e293b;
+    margin: 0;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cart-item-pricing-control {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-shrink: 0;
+}
+
+.cart-item-price {
+    color: #e60012;
+    font-weight: 700;
+    font-size: 15px;
+    min-width: 100px;
+    text-align: right;
+}
+
+.cart-item-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Quantity selector */
+.quantity-control {
+    display: flex;
+    align-items: center;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    background: #f8fafc;
+}
+
+.quantity-control button {
+    background: none;
+    border: none;
+    width: 26px;
+    height: 26px;
+    font-size: 11px;
+    color: #64748b;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.quantity-control button:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+.quantity-control span {
+    width: 26px;
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #1e293b;
+    user-select: none;
+}
+
+.cart-quantity-input {
+    -webkit-appearance: none;
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+.cart-quantity-input::-webkit-outer-spin-button,
+.cart-quantity-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Trash button */
+.delete-btn {
+    background: none;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 6px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.delete-btn:hover {
+    color: #e60012;
+    background-color: #fee2e2;
+}
+
+/* Voucher Section design */
+.cart-voucher-section {
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+.voucher-input-group {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+}
+
+.voucher-input-group:focus-within {
+    border-color: #e60012;
+    box-shadow: 0 0 0 1px #e60012;
+}
+
+.voucher-input-group input {
+    flex: 1;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #1e293b;
+    background-color: transparent;
+    border: none;
+    outline: none;
+}
+
+.voucher-input-group button {
+    padding: 10px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+    background-color: #1e293b;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.voucher-input-group button:hover {
+    background-color: #e60012;
+}
+
+/* Suggestions tags */
+.quick-vouchers {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.quick-vouchers small {
+    color: #64748b;
+    font-weight: 600;
+    font-size: 11px;
+    margin-right: 4px;
+}
+
+.quick-voucher-tag {
+    font-size: 10.5px;
+    font-weight: 700;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 3px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    border: 1px solid #e2e8f0;
+}
+
+.quick-voucher-tag:hover {
+    background: #fee2e2;
+    color: #e60012;
+    border-color: #fca5a5;
+    transform: translateY(-1px);
+}
+
+.voucher-msg {
+    font-size: 11.5px;
+    margin-top: 10px;
+    font-weight: 600;
+    display: block;
+    min-height: 16px;
+}
+
+.voucher-msg.success {
+    color: #16a34a;
+}
+
+.voucher-msg.error {
+    color: #dc2626;
+}
+
+/* Pricing Breakdown Area */
+.cart-total-wrapper {
+    border-top: 2px dashed #f1f5f9;
+    padding-top: 20px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.total-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.total-line span {
+    font-weight: 600;
+    color: #334155;
+}
+
+.discount-line {
+    color: #64748b;
+}
+
+.discount-line #activeVoucherCode {
+    background: #fee2e2;
+    color: #dc2626;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: 1px solid #fca5a5;
+    margin-left: 5px;
+}
+
+.discount-line #activeVoucherCode.no-voucher {
+    background: #f1f5f9;
+    color: #64748b;
+    border: 1px solid #e2e8f0;
+    font-weight: 500;
+}
+
+.discount-line .discount-value {
+    color: #64748b;
+    font-weight: 600;
+}
+
+.discount-line .discount-value.active {
+    color: #16a34a;
+    font-weight: 700;
+}
+
+.grand-total {
+    font-size: 15px;
+    color: #1e293b;
+    font-weight: 700;
+    margin-top: 10px;
+    padding-top: 15px;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.grand-total span {
+    color: #e60012;
+    font-size: 26px;
+    font-weight: 900;
+}
+
+/* Modern solid checkout button */
+.checkout-btn {
+    width: 100%;
+    background: #e60012;
+    color: #ffffff;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 4px 15px rgba(230, 0, 18, 0.25);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.checkout-btn:hover {
+    background: #b8000e;
+    box-shadow: 0 6px 20px rgba(230, 0, 18, 0.35);
+    transform: translateY(-2px);
+}
+
+.checkout-btn:active {
+    transform: translateY(0);
+}
+
+/* Responsive adjustment for center modal on small devices */
+@media (max-width: 576px) {
+    .cart-popup {
+        padding: 20px;
+    }
+    .cart-item-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .cart-item-pricing-control {
+        width: 100%;
+        justify-content: space-between;
+        margin-top: 10px;
+    }
+    .cart-item-price {
+        text-align: left;
+        min-width: auto;
+    }
+}

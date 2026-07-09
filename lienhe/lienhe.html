@@ -1,0 +1,350 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Untitled Document</title>
+	<link href="styles/dinhdang.css" type="text/css" rel="stylesheet">
+	<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+	<script src="../scripts/taitrang.js" type="text/javascript"></script>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+	<div class="topbar">
+		<marquee behavior="scroll" direction="left" scrollamount="6">
+			MIỄN PHÍ VẬN CHUYỂN CHO ĐƠN HÀNG LEGO TỪ 2.000.000Đ! 🔥 HÀNG CHÍNH HÃNG NGUYÊN SEAL BOX NHẬP KHẨU 100%! 🔥 ĐỔI TRẢ TRONG 7 NGÀY
+		</marquee>
+    </div>
+
+	<header>
+        <a href="../index.html" class="logo" aria-label="Về trang chủ">
+            <img src="../images/logo.jpg" alt="LEGO Logo">
+            <h2>VU Lego</h2>
+        </a>
+
+        <nav>
+            <a href="../index.html">Trang chủ</a>
+			<a href="../gioi thieu/gioithieu.html">Giới thiệu</a>
+			<a href="../san pham/sanpham.html">Sản phẩm</a>
+			<a href="../khuyen mai/khuyenmai.html">Khuyến mãi</a>
+            <a href="../taikhoan/taikhoan.html">Tài khoản</a>
+			<a href="../lienhe/lienhe.html">Liên hệ</a>
+            
+        </nav>
+
+        <div class="icons">
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Tìm sản phẩm LEGO..." onkeypress="handleSearchKeyPress(event)">
+                <i class="fa-solid fa-magnifying-glass" onclick="searchProduct()"></i>
+            </div>
+
+            <div class="cart" onclick="toggleCartModal(true)">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <div class="cart-count" id="cartCount">0</div>
+            </div>
+            <div class="header-account-nav">
+    <div id="header-guest-zone" class="account-zone">
+        <a href="../taikhoan/taikhoan.html" onclick="gotoAccount(); switchTab('login');" class="nav-login-btn">
+            <i class="fa-solid fa-user"></i> Đăng Nhập
+        </a>
+    </div>
+
+    <div id="header-user-zone" class="account-zone" style="display: none;">
+        <div class="user-profile-toggle" onclick="toggleDropdownMenu()">
+            <div class="user-avatar-mini">🤖</div> 
+            <span id="header-username-display" class="user-name-mini">Thành viên VIP</span>
+            <i class="fa-solid fa-chevron-down arrow-icon"></i>
+        </div>
+        
+        <ul class="account-dropdown-menu" id="accountDropdown">
+    <li><a href="../taikhoan/taikhoan.html?tab=profile"><i class="fa-solid fa-id-card"></i> Hồ sơ cá nhân</a></li>
+    <li><a href="../taikhoan/taikhoan.html?tab=orders"><i class="fa-solid fa-box-open"></i> Đơn hàng của tôi</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><a href="#!" onclick="executeLogout()"><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</a></li>
+</ul>
+    </div>
+</div>
+        </div>
+    </header>
+
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-popup">
+            <span class="close-cart" onclick="toggleCartModal(false)"><i class="fa-solid fa-xmark"></i></span>
+            <h2><i class="fa-solid fa-cart-shopping"></i> Giỏ hàng của bạn</h2>
+            <div class="cart-items-list" id="cartItemsList">
+                <p style="text-align: center; color: #999; margin-top: 20px;">Giỏ hàng trống</p>
+            </div>
+            
+            <div class="cart-voucher-section">
+                <div class="voucher-input-group">
+                    <input type="text" id="couponCodeInput" placeholder="Nhập mã giảm giá...">
+                    <button onclick="applyManualVoucher()">Áp dụng</button>
+                </div>
+                <div class="quick-vouchers">
+                    <small>Gợi ý:</small>
+                    <span class="quick-voucher-tag" onclick="applyQuickVoucher('LEGOBRICK30')">30%</span>
+                    <span class="quick-voucher-tag" onclick="applyQuickVoucher('LEGOTOANSAN15')">15%</span>
+                    <span class="quick-voucher-tag" onclick="applyQuickVoucher('LEGOTECHNIC500')">500K</span>
+                </div>
+                <div id="voucherMessage" class="voucher-msg"></div>
+            </div>
+
+            <div class="cart-total-wrapper">
+                <div class="total-line">Tạm tính: <span id="cartSubtotal">0đ</span></div>
+                <div class="total-line discount-line">Giảm giá (<span id="activeVoucherCode">Không</span>): <span id="cartDiscountPrice" class="discount-value">0đ</span></div>
+                <div class="total-line grand-total">Tổng cộng: <span id="cartTotalPrice">0đ</span></div>
+            </div>
+            <button class="checkout-btn" onclick="checkout()"><i class="fa-solid fa-credit-card"></i> Thanh toán ngay</button>
+        </div>
+    </div>
+	<!-- =========================================
+	     MỤC LIÊN HỆ & ĐÓNG GÓP Ý KIẾN CHUYÊN NGHIỆP
+	========================================= -->
+	<section id="contact" class="contact-feedback-section">
+		<h2 class="main-contact-title">✉️ LIÊN HỆ & ĐÓNG GÓP Ý KIẾN</h2>
+		
+		<div class="contact-feedback-container">
+			<!-- CỘT 1: THÔNG TIN LIÊN HỆ -->
+			<div class="contact-info-card">
+				<div class="info-header">
+					<h3>Vu Lego Shop</h3>
+					<p>Thế Giới Đam Mê LEGO Chính Hãng</p>
+				</div>
+				
+				<div class="info-body">
+					<div class="info-item">
+						<i class="fa-solid fa-location-dot"></i>
+						<div>
+							<h4>Địa chỉ trung tâm:</h4>
+							<p>89 Trần Văn Hoàng, Phường 9, Q. Tân Bình, TP. Hồ Chí Minh</p>
+						</div>
+					</div>
+					
+					<div class="info-item">
+						<i class="fa-solid fa-phone-volume"></i>
+						<div>
+							<h4>Hotline hỗ trợ:</h4>
+							<p>0792.094.715 (08:00 - 22:00)</p>
+						</div>
+					</div>
+					
+					<div class="info-item">
+						<i class="fa-solid fa-envelope-open-text"></i>
+						<div>
+							<h4>Email tiếp nhận:</h4>
+							<p>support@vulego.com.vn</p>
+						</div>
+					</div>
+				</div>
+
+				<div class="info-footer">
+					<h4>Kết nối cộng đồng Lego:</h4>
+					<div class="contact-socials">
+						<a href="https://www.facebook.com/ty.babynight" target="_blank" class="social-btn fb"><i class="fa-brands fa-facebook-f"></i></a>
+						<a href="https://www.facebook.com/ty.babynight" target="_blank" class="social-btn ins"><i class="fa-brands fa-instagram"></i></a>
+						<a href="https://www.facebook.com/ty.babynight" target="_blank" class="social-btn yt"><i class="fa-brands fa-youtube"></i></a>
+						<a href="https://www.facebook.com/ty.babynight" target="_blank" class="social-btn tt"><i class="fa-brands fa-tiktok"></i></a>
+					</div>
+				</div>
+			</div>
+
+			<!-- CỘT 2: FORM TƯƠNG TÁC ĐA NĂNG -->
+			<div class="contact-form-card">
+				<!-- Bộ chuyển Tab (Tư vấn / Góp ý) -->
+				<div class="form-tabs">
+					<button type="button" class="tab-btn active" onclick="switchContactTab('lien-he')">
+						<i class="fa-solid fa-paper-plane"></i> Liên hệ tư vấn
+					</button>
+					<button type="button" class="tab-btn" onclick="switchContactTab('gop-y')">
+						<i class="fa-solid fa-lightbulb"></i> Đóng góp ý kiến
+					</button>
+				</div>
+
+				<!-- Form gửi dữ liệu -->
+				<form id="contactForm" onsubmit="handleFormSubmit(event)">
+					<!-- Input ẩn để phân biệt loại form khi gửi -->
+					<input type="hidden" id="formType" value="lien-he">
+					
+					<div class="form-row">
+						<div class="form-group">
+							<label for="senderName">Họ và tên *</label>
+							<div class="input-wrapper">
+								<i class="fa-solid fa-user"></i>
+								<input type="text" id="senderName" placeholder="Ví dụ: Nguyễn Văn A" required>
+							</div>
+						</div>
+						
+						<div class="form-group">
+							<label for="senderPhone">Số điện thoại *</label>
+							<div class="input-wrapper">
+								<i class="fa-solid fa-phone"></i>
+								<input type="tel" id="senderPhone" placeholder="090xxxxxxx" required>
+							</div>
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label for="senderEmail">Địa chỉ Email</label>
+						<div class="input-wrapper">
+							<i class="fa-solid fa-envelope"></i>
+							<input type="email" id="senderEmail" placeholder="name@example.com">
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label id="messageLabel" for="senderMessage">Nội dung yêu cầu tư vấn *</label>
+						<textarea id="senderMessage" rows="4" placeholder="Nhập chi tiết câu hỏi hoặc ý kiến đóng góp của bạn tại đây..." required></textarea>
+					</div>
+
+					<button type="submit" class="form-submit-btn">
+						<span>Gửi thông tin ngay</span> <i class="fa-solid fa-arrow-right"></i>
+					</button>
+				</form>
+			</div>
+		</div>
+	</section>
+	<!-- =========================================
+	     MỤC PHẢN HỒI HỖ TRỢ VÀ CÂU HỎI THƯỜNG GẶP
+	========================================= -->
+	<section id="support-feedback" class="support-section">
+		<div class="support-wrapper">
+			
+			<!-- KHỐI 1: TRA CỨU TIẾN ĐỘ HỖ TRỢ -->
+			<div class="support-box lookup-card">
+				<div class="card-head">
+					<i class="fa-solid fa-headset"></i>
+					<h3>Tra Cứu Trạng Thái Hỗ Trợ</h3>
+				</div>
+				<p>Bạn đã gửi thông tin liên hệ hoặc đóng góp ý kiến? Nhập số điện thoại của bạn vào đây để kiểm tra tiến độ phản hồi từ đội ngũ kỹ thuật.</p>
+				
+				<div class="lookup-form">
+					<div class="search-box-group">
+						<input type="tel" id="lookupPhone" placeholder="Nhập số điện thoại đã gửi...">
+						<button type="button" onclick="checkSupportStatus()"><i class="fa-solid fa-magnifying-glass"></i> Kiểm tra</button>
+					</div>
+					<!-- Nơi hiển thị kết quả sau khi tra cứu -->
+					<div id="lookupResult" class="lookup-result-box" style="display: none;"></div>
+				</div>
+			</div>
+
+			<!-- KHỐI 2: CÁC CÂU HỎI THƯỜNG GẶP (FAQ) -->
+			<div class="support-box faq-card">
+				<div class="card-head">
+					<i class="fa-solid fa-circle-question"></i>
+					<h3>Câu Hỏi Thường Gặp</h3>
+				</div>
+				
+				<div class="faq-container">
+					<!-- Câu 1 -->
+					<div class="faq-item">
+						<div class="faq-question">
+							<span>Shop phản hồi yêu cầu trong bao lâu?</span>
+							<i class="fa-solid fa-plus"></i>
+						</div>
+						<div class="faq-answer">
+							<p>Vu Lego Shop cam kết phản hồi tất cả các yêu cầu tư vấn và xử lý đóng góp ý kiến của khách hàng trong vòng 1 đến 2 giờ làm việc.</p>
+						</div>
+					</div>
+
+					<!-- Câu 2 -->
+					<div class="faq-item">
+						<div class="faq-question">
+							<span>Làm sao để biết gạch LEGO có chính hãng hay không?</span>
+							<i class="fa-solid fa-plus"></i>
+						</div>
+						<div class="faq-answer">
+							<p>Mọi viên gạch LEGO chính hãng đều được dập nổi chữ <strong>LEGO</strong> nhỏ xíu trên các nút gạch. Sản phẩm tại shop nguyên seal và có tem mác nhập khẩu rõ ràng.</p>
+						</div>
+					</div>
+
+					<!-- Câu 3 -->
+					<div class="faq-item">
+						<div class="faq-question">
+							<span>Tôi có được kiểm tra hàng trước khi thanh toán?</span>
+							<i class="fa-solid fa-plus"></i>
+						</div>
+						<div class="faq-answer">
+							<p>Có! Đối với các đơn hàng Collector, shop khuyến khích đồng kiểm cùng bưu tá để đảm bảo hộp không bị móp méo hay rách seal trong quá trình vận chuyển.</p>
+						</div>
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</section>
+
+	<footer class="footer-container">
+		<div class="footer-content">
+			<!-- Cột 1: Thông tin cửa hàng & Liên hệ -->
+			<div class="footer-column info-col">
+				<h3><i class="fa-solid fa-store"></i> VU LEGO SHOP</h3>
+				<p class="shop-slogan">Thế Giới Đam Mê LEGO - Hàng chính hãng nguyên seal box nhập khẩu 100%.</p>
+				<ul class="contact-list">
+					<li><i class="fa-solid fa-user"></i> <strong>Chủ sở hữu:</strong> Tạ Ngọc Anh Vũ (Lớp: CD25TKDH1)</li>
+					<li><i class="fa-solid fa-location-dot"></i> <strong>Địa chỉ:</strong> 89 Trần Văn Hoàng, Q. Tân Bình, TP. Hồ Chí Minh</li>
+					<li><i class="fa-solid fa-phone"></i> <strong>Hotline:</strong> <a href="tel:0792094715">0792.094.715</a></li>
+					<li><i class="fa-solid fa-globe"></i> <strong>Đối tác:</strong> <a href="https://www.lego.com" target="_blank">Lego.com</a></li>
+				</ul>
+			</div>
+
+			
+			<!-- Cột 2: Bản đồ Google Map -->
+			<div class="footer-column map-col">
+				<h3><i class="fa-solid fa-map-location-dot"></i> BẢN ĐỒ</h3>
+				<div class="google-map">
+					<!-- Bản đồ nhúng Google Map tại khu vực Trần Văn Hoàng, Tân Bình -->
+					<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.4237149026336!2d106.65171737469722!3d10.778824159146931!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752ec778403987%3A0x7d35efefcb2ba3f7!2zODkgVHLhuqduIFbEg24gSG_DoG5nLCBQaMaw4budbmcgOSwgVMOibiBCw6BuaCwgSOG7kyBDaMOtIE1pbmgsIFZp4buHdCBOYW0!5e0!3m2!1svi!2s!4v1718567890000!3m2!1svi!2s" width="100%" height="150" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+				</div>
+			</div>
+			
+			<!-- Cột 3: Mã QR thanh toán / tư vấn -->
+			<div class="footer-column qr-col">
+				<h3><i class="fa-solid fa-qrcode"></i> KẾT NỐI / THANH TOÁN</h3>
+				<p>Quét mã để liên hệ Zalo hoặc thanh toán nhanh:</p>
+				<div class="qr-code-wrapper">
+					<!-- Bạn có thể thay thế ảnh qr-code.png bằng đường dẫn ảnh QR thật của bạn -->
+					<a href="https://www.facebook.com/ty.babynight" target="_blank"><img src="../images/myqr.png" alt="Mã QR Vu Lego Shop" class="qr-img" ></a>
+					<img src="../images/QRzalo.png" alt="Mã QR Vu Lego Shop" class="qrzalo-img"> 
+				</div>
+			</div>
+		</div>
+		
+		<div class="footer-bottom">
+			<p>&copy; 2026 Vu Lego Shop. All Rights Reserved. Thiết kế bởi Vũ.</p>
+		</div>
+	</footer>
+	<div class="back-to-top" id="backToTopBtn" onclick="scrollToTop()">
+   		 <i class="fa-solid fa-arrow-up"></i>
+	</div>
+	<div class="chatbot-container" id="chatbotContainer">
+		<div class="chatbot-toggle" onclick="toggleChatbot(true)">
+			<i class="fa-solid fa-comments"></i>
+			<span class="chat-badge">1</span>
+		</div>
+
+		<div class="chat-box" id="chatBox">
+			<div class="chat-header">
+				<div class="bot-info">
+					<div class="bot-avatar">🤖</div>
+					<div>
+						<h4>Vu Lego Bot</h4>
+						<p><span class="online-dot"></span> Trực tuyến</p>
+					</div>
+				</div>
+				<span class="close-chat" onclick="toggleChatbot(false)">&times;</span>
+			</div>
+			
+			<div class="chat-content" id="chatContent">
+				<div class="message bot-msg">
+					Chào bạn! Mình là trợ lý ảo của Vu Lego Shop. Bạn cần mình hỗ trợ thông tin gì ạ? Đừng ngại đặt câu hỏi nhé!
+				</div>
+			</div>
+
+			<div class="chat-footer">
+				<input type="text" id="chatInput" placeholder="Nhập tin nhắn..." onkeypress="handleChatKeyPress(event)">
+				<button onclick="sendChatMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

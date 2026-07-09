@@ -1,0 +1,356 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Untitled Document</title>
+	<link href="styles/dinhdang.css" type="text/css" rel="stylesheet">
+	<script src="scripts/taitrang.js" type="text/javascript"></script>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+	<div class="topbar">
+		<marquee behavior="scroll" direction="left" scrollamount="6">
+			MIỄN PHÍ VẬN CHUYỂN CHO ĐƠN HÀNG LEGO TỪ 2.000.000Đ! 🔥 HÀNG CHÍNH HÃNG NGUYÊN SEAL BOX NHẬP KHẨU 100%! 🔥 ĐỔI TRẢ TRONG 7 NGÀY
+		</marquee>
+    </div>
+
+	<header>
+        <a href="index.html" class="logo" aria-label="Về trang chủ">
+            <img src="images/logo.jpg" alt="LEGO Logo">
+            <h2>VU Lego</h2>
+        </a>
+
+        <nav>
+            <a href="#home">Trang chủ</a>
+			<a href="gioi thieu/gioithieu.html">Giới thiệu</a>
+            <a href="san pham/sanpham.html">Sản phẩm</a>
+			<a href="khuyen mai/khuyenmai.html">Khuyến mãi</a>
+            <a href="taikhoan/taikhoan.html">Tài khoản</a>
+			<a href="lienhe/lienhe.html">Liên hệ</a>
+            
+        </nav>
+
+        <div class="icons">
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Tìm sản phẩm LEGO..." onkeypress="handleSearchKeyPress(event)">
+                <i class="fa-solid fa-magnifying-glass" onclick="searchProduct()"></i>
+            </div>
+
+            <div class="cart" onclick="toggleCartModal(true)">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <div class="cart-count" id="cartCount">0</div>
+            </div>
+            <div class="header-account-nav">
+    <div id="header-guest-zone" class="account-zone">
+        <a href="taikhoan/taikhoan.html" onclick="gotoAccount(); switchTab('login');" class="nav-login-btn">
+            <i class="fa-solid fa-user"></i> Đăng Nhập
+        </a>
+    </div>
+
+    <div id="header-user-zone" class="account-zone" style="display: none;">
+        <div class="user-profile-toggle" onclick="toggleDropdownMenu()">
+            <div class="user-avatar-mini">🤖</div> 
+            <span id="header-username-display" class="user-name-mini">Thành viên VIP</span>
+            <i class="fa-solid fa-chevron-down arrow-icon"></i>
+        </div>
+        
+        <ul class="account-dropdown-menu" id="accountDropdown">
+    <li><a href="taikhoan/taikhoan.html?tab=profile"><i class="fa-solid fa-id-card"></i> Hồ sơ cá nhân</a></li>
+    <li><a href="taikhoan/taikhoan.html?tab=orders"><i class="fa-solid fa-box-open"></i> Đơn hàng của tôi</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><a href="#!" onclick="executeLogout()"><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</a></li>
+</ul>
+    </div>
+</div>
+        </div>
+    </header>
+
+	<section id="home" class="banner-slider">
+		<!-- Các Slide Ảnh (Bạn có thể đổi ảnh tại thẻ style="background-image:...") -->
+		<div class="slide active" style="background-image: linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.45)), url('images/thumb-1920-476260.jpg');">
+			<div class="banner-content">
+				<h1>XÂY DỰNG THẾ GIỚI CỦA BẠN</h1>
+				<p>Khám phá hàng ngàn bộ đồ chơi LEGO chính hãng giá tốt nhất</p>
+				<button onclick="goShop()">MUA NGAY</button>
+			</div>
+		</div>
+
+		<div class="slide" style="background-image: linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.45)), url('images/bannertechnic.jpg');">
+			<div class="banner-content">
+				<h1>THỬ THÁCH ĐAM MÊ TECHNIC</h1>
+				<p>Bộ sưu tập siêu xe cơ khí đỉnh cao dành cho mọi lứa tuổi</p>
+				<button onclick="goShop()">KHÁM PHÁ</button>
+			</div>
+		</div>
+
+		<div class="slide" style="background-image: linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.45)), url('images/thumb-1920-666831.jpg');">
+			<div class="banner-content">
+				<h1>ƯU ĐÃI KHAI TRƯƠNG LỚN</h1>
+				<p>Giảm giá lên đến 30% cho các dòng sản phẩm giới hạn</p>
+				<button onclick="goShop()">XEM NGAY</button>
+			</div>
+		</div>
+
+		<!-- Nút bấm mũi tên Trái / Phải -->
+		<button class="slider-arrow prev-arrow" onclick="changeSlide(-1)">
+			<i class="fa-solid fa-chevron-left"></i>
+		</button>
+		<button class="slider-arrow next-arrow" onclick="changeSlide(1)">
+			<i class="fa-solid fa-chevron-right"></i>
+		</button>
+	</section>
+
+	<div class="features">
+        <div class="feature-box">
+            <i class="fa-solid fa-shield-halved"></i>
+            <h3>100% Chính Hãng</h3>
+            <p>Hoàn tiền 200% nếu phát hiện hàng giả</p>
+        </div>
+        <div class="feature-box">
+            <i class="fa-solid fa-truck-fast"></i>
+            <h3>Giao Hàng Toàn Quốc</h3>
+            <p>Đóng gói chuẩn hộp collector</p>
+        </div>
+        <div class="feature-box">
+            <i class="fa-solid fa-rotate"></i>
+            <h3>Đổi Trả Dễ Dàng</h3>
+            <p>Miễn phí đổi trả trong 7 ngày</p>
+        </div>
+    </div>
+
+	<section id="about" class="about-section">
+		<h2 class="title">✨ Giới thiệu về Vu Lego Shop</h2>
+		<div class="about-container">
+			<div class="about-text">
+				<p>Chào mừng bạn đến với <strong>Vu Lego Shop</strong> - không gian kết nối những tâm hồn đam mê những viên gạch kỳ diệu từ Đan Mạch. Được thành lập từ tình yêu cháy bỏng với các mô hình lắp ráp, chúng tôi tự hào là địa chỉ uy tín cung cấp các sản phẩm LEGO chính hãng hàng đầu tại Việt Nam.</p>
+				<p>Tại đây, chúng tôi có đầy đủ các dòng sản phẩm từ cơ bản dành cho các bạn nhỏ, đến những bộ siêu phẩm giới hạn (Collector Items) đầy thách thức dành cho người lớn thuộc các chủ đề như Star Wars, Technic, Creator Expert hay Harry Potter...</p>
+			</div>
+			<div class="about-image">
+				<img src="images/lego2.gif" alt="Lego Animation GIF">
+			</div>
+		</div>
+	</section>
+
+	<div id="products-section" class="products-wrapper">
+		<h2 class="main-products-title">📦 DANH MỤC SẢN PHẨM LEGO GIỚI HẠN</h2>
+		
+		<section id="starwars" class="sub-product-sec">
+			<h3 class="sub-title">🚀 LEGO Star Wars & Marvel</h3>
+			<div class="products">
+				<div class="card">
+					<img src="images/8165gG6WV6L._AC_UF894,1000_QL80_.jpg" alt="Lego Star Wars">
+					<div class="content">
+						<h3>LEGO Star Wars Millennium Falcon</h3>
+						<div class="price">2.450.000đ</div>
+						<button class="buy" onclick="addCartWithImage('LEGO Star Wars Millennium Falcon', 2450000, 'images/8165gG6WV6L._AC_UF894,1000_QL80_.jpg')">Thêm vào giỏ</button>
+					</div>
+				</div>
+				<div class="card">
+					<img src="images/615VsuhKhFL._AC_UF894,1000_QL80_.jpg" alt="Lego Helmet">
+					<div class="content">
+						<h3>LEGO Star Wars Imperial Stormtrooper Helm</h3>
+						<div class="price">1.890.000đ</div>
+						<button class="buy" onclick="addCartWithImage('LEGO Star Wars Imperial Stormtrooper Helm', 1890000, 'images/615VsuhKhFL._AC_UF894,1000_QL80_.jpg')">Thêm vào giỏ</button>
+					</div>
+				</div>
+				<div class="card">
+					<img src="images/images.jpg" alt="Lego Spider Man">
+					<div class="content">
+						<h3>LEGO Marvel Người Nhện Spider-Man Final Battle</h3>
+						<div class="price">3.120.000đ</div>
+						<button class="buy" onclick="addCartWithImage('LEGO Marvel Người Nhện Spider-Man Final Battle', 3120000, 'images/images.jpg')">Thêm vào giỏ</button>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section id="technic" class="sub-product-sec">
+			<h3 class="sub-title">🏎️ LEGO Technic & Speed Champions</h3>
+			<div class="products">
+				<div class="card">
+					<img src="images/images (1).jpg" alt="Lego Porsche">
+					<div class="content">
+						<h3>LEGO Technic Siêu Xe Porsche 911 RSR</h3>
+						<div class="price">4.250.000đ</div>
+						<button class="buy" onclick="addCartWithImage('LEGO Technic Siêu Xe Porsche 911 RSR', 4250000, 'images/images (1).jpg')">Thêm vào giỏ</button>
+					</div>
+				</div>
+				<div class="card">
+					<img src="images/images (2).jpg" alt="Lego Bugatti">
+					<div class="content">
+						<h3>LEGO Technic Siêu Xe Đua Bugatti Chiron siêu cấp</h3>
+						<div class="price">9.690.000đ</div>
+						<button class="buy" onclick="addCartWithImage('LEGO Technic Siêu Xe Đua Bugatti Chiron siêu cấp', 9690000, 'images/images (2).jpg')">Thêm vào giỏ</button>
+					</div>
+				</div>
+				<div class="card">
+					<img src="images/6934bdce136f272bb75f5806f98ab993.jpg" alt="Lego Ferrari">
+					<div class="content">
+						<h3>LEGO Speed Champions Siêu Xe Ferrari F8 Tributo</h3>
+						<div class="price">680.000đ</div>
+						<button class="buy" onclick="addCartWithImage('LEGO Speed Champions Siêu Xe Ferrari F8 Tributo', 680000, 'images/6934bdce136f272bb75f5806f98ab993.jpg')">Thêm vào giỏ</button>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section id="creator" class="sub-product-sec">
+			<h3 class="sub-title">🏛️ LEGO Icons & Harry Potter & City</h3>
+			<div class="products">
+				<div class="card">
+					<img src="images/$_57.jpg" alt="Lego Bookshop">
+					<div class="content">
+						<h3>LEGO Creator Nhà Sách Cổ Điển Bookshop Modular</h3>
+						<div class="price">5.150.000đ</div>
+						<button class="buy" onclick="addCartWithImage('LEGO Creator Nhà Sách Cổ Điển Bookshop Modular', 5150000, 'images/$_57.jpg')">Thêm vào giỏ</button>
+					</div>
+				</div>
+				<div class="card">
+					<img src="images/lego-harry-potter-hogwarts-castle-71043.png" alt="Lego Castle">
+					<div class="content">
+						<h3>LEGO Harry Potter Lâu Đài Hogwarts Toàn Cảnh</h3>
+						<div class="price">4.890.000đ</div>
+						<button class="buy" onclick="addCartWithImage('LEGO Harry Potter Lâu Đài Hogwarts Toàn Cảnh', 4890000, 'images/lego-harry-potter-hogwarts-castle-71043.png')">Thêm vào giỏ</button>
+					</div>
+				</div>
+				<div class="card">
+					<img src="images/80be7ed2c5c0de1c25b88a4a1a721304.jpg" alt="Lego Space">
+					<div class="content">
+						<h3>LEGO City Trạm Phóng Tên Lửa Vũ Trụ NASA</h3>
+						<div class="price">2.750.000đ</div>
+						<button class="buy" onclick="addCartWithImage('LEGO City Trạm Phóng Tên Lửa Vũ Trụ NASA', 2750000, 'images/80be7ed2c5c0de1c25b88a4a1a721304.jpg')">Thêm vào giỏ</button>
+					</div>
+				</div>
+			</div>
+		</section>
+	</div>
+
+	<section id="promotions" class="promotions-section">
+		<h2 class="title">🔥 CHƯƠNG TRÌNH KHUYẾN MÃI HOT</h2>
+		<div class="promo-container">
+			<div class="promo-banner-box">
+				<div class="badge">HOT</div>
+				<h3>Tưng bừng khai trương</h3>
+				<p class="discount">GIẢM ĐẾN 30%</p>
+				<p>Áp dụng cho toàn bộ dòng sản phẩm LEGO Technic từ ngày 01 đến ngày 15 hàng tháng.</p>
+			</div>
+			<div class="promo-banner-box special">
+				<div class="badge">GIFT</div>
+				<h3>Quà tặng Collector</h3>
+				<p class="discount">FREE POLYBAG</p>
+				<p>Tặng ngay 1 túi Polybag LEGO giới hạn cho mọi hóa đơn mua hàng có giá trị từ 1.500.000đ.</p>
+			</div>
+		</div>
+	</section>
+
+	<div class="cart-modal" id="cartModal">
+        <div class="cart-popup">
+            <span class="close-cart" onclick="toggleCartModal(false)"><i class="fa-solid fa-xmark"></i></span>
+            <h2><i class="fa-solid fa-cart-shopping"></i> Giỏ hàng của bạn</h2>
+            <div class="cart-items-list" id="cartItemsList">
+                <p style="text-align: center; color: #999; margin-top: 20px;">Giỏ hàng trống</p>
+            </div>
+            
+            <div class="cart-voucher-section">
+                <div class="voucher-input-group">
+                    <input type="text" id="couponCodeInput" placeholder="Nhập mã giảm giá...">
+                    <button onclick="applyManualVoucher()">Áp dụng</button>
+                </div>
+                <div class="quick-vouchers">
+                    <small>Gợi ý:</small>
+                    <span class="quick-voucher-tag" onclick="applyQuickVoucher('LEGOBRICK30')">30%</span>
+                    <span class="quick-voucher-tag" onclick="applyQuickVoucher('LEGOTOANSAN15')">15%</span>
+                    <span class="quick-voucher-tag" onclick="applyQuickVoucher('LEGOTECHNIC500')">500K</span>
+                </div>
+                <div id="voucherMessage" class="voucher-msg"></div>
+            </div>
+
+            <div class="cart-total-wrapper">
+                <div class="total-line">Tạm tính: <span id="cartSubtotal">0đ</span></div>
+                <div class="total-line discount-line">Giảm giá (<span id="activeVoucherCode">Không</span>): <span id="cartDiscountPrice" class="discount-value">0đ</span></div>
+                <div class="total-line grand-total">Tổng cộng: <span id="cartTotalPrice">0đ</span></div>
+            </div>
+            <button class="checkout-btn" onclick="checkout()"><i class="fa-solid fa-credit-card"></i> Thanh toán ngay</button>
+        </div>
+    </div>
+
+	
+
+	
+
+	<footer class="footer-container">
+		<div class="footer-content">
+			<!-- Cột 1: Thông tin cửa hàng & Liên hệ -->
+			<div class="footer-column info-col">
+				<h3><i class="fa-solid fa-store"></i> VU LEGO SHOP</h3>
+				<p class="shop-slogan">Thế Giới Đam Mê LEGO - Hàng chính hãng nguyên seal box nhập khẩu 100%.</p>
+				<ul class="contact-list">
+					<li><i class="fa-solid fa-user"></i> <strong>Chủ sở hữu:</strong> Tạ Ngọc Anh Vũ (Lớp: CD25TKDH1)</li>
+					<li><i class="fa-solid fa-location-dot"></i> <strong>Địa chỉ:</strong> 89 Trần Văn Hoàng, Q. Tân Bình, TP. Hồ Chí Minh</li>
+					<li><i class="fa-solid fa-phone"></i> <strong>Hotline:</strong> <a href="tel:0792094715">0792.094.715</a></li>
+					<li><i class="fa-solid fa-globe"></i> <strong>Đối tác:</strong> <a href="https://www.lego.com" target="_blank">Lego.com</a></li>
+				</ul>
+			</div>
+
+			
+			<!-- Cột 2: Bản đồ Google Map -->
+			<div class="footer-column map-col">
+				<h3><i class="fa-solid fa-map-location-dot"></i> BẢN ĐỒ</h3>
+				<div class="google-map">
+					<!-- Bản đồ nhúng Google Map tại khu vực Trần Văn Hoàng, Tân Bình -->
+					<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.4237149026336!2d106.65171737469722!3d10.778824159146931!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752ec778403987%3A0x7d35efefcb2ba3f7!2zODkgVHLhuqduIFbEg24gSG_DoG5nLCBQaMaw4budbmcgOSwgVMOibiBCw6BuaCwgSOG7kyBDaMOtIE1pbmgsIFZp4buHdCBOYW0!5e0!3m2!1svi!2s!4v1718567890000!3m2!1svi!2s" width="100%" height="150" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+				</div>
+			</div>
+			
+			<!-- Cột 3: Mã QR thanh toán / tư vấn -->
+			<div class="footer-column qr-col">
+				<h3><i class="fa-solid fa-qrcode"></i> KẾT NỐI / THANH TOÁN</h3>
+				<p>Quét mã để liên hệ Zalo hoặc thanh toán nhanh:</p>
+				<div class="qr-code-wrapper">
+					<!-- Bạn có thể thay thế ảnh qr-code.png bằng đường dẫn ảnh QR thật của bạn -->
+					<a href="https://www.facebook.com/ty.babynight" target="_blank"><img src="images/myqr.png" alt="Mã QR Vu Lego Shop" class="qr-img" ></a>
+					<img src="images/QRzalo.png" alt="Mã QR Vu Lego Shop" class="qrzalo-img"> 
+				</div>
+			</div>
+		</div>
+		
+		<div class="footer-bottom">
+			<p>&copy; 2026 Vu Lego Shop. All Rights Reserved. Thiết kế bởi Vũ.</p>
+		</div>
+	</footer>
+	<div class="back-to-top" id="backToTopBtn" onclick="scrollToTop()">
+   		 <i class="fa-solid fa-arrow-up"></i>
+	</div>
+	<div class="chatbot-container" id="chatbotContainer">
+		<div class="chatbot-toggle" onclick="toggleChatbot(true)">
+			<i class="fa-solid fa-comments"></i>
+			<span class="chat-badge">1</span>
+		</div>
+
+		<div class="chat-box" id="chatBox">
+			<div class="chat-header">
+				<div class="bot-info">
+					<div class="bot-avatar">🤖</div>
+					<div>
+						<h4>Vu Lego Bot</h4>
+						<p><span class="online-dot"></span> Trực tuyến</p>
+					</div>
+				</div>
+				<span class="close-chat" onclick="toggleChatbot(false)">&times;</span>
+			</div>
+			
+			<div class="chat-content" id="chatContent">
+				<div class="message bot-msg">
+					Chào bạn! Mình là trợ lý ảo của Vu Lego Shop. Bạn cần mình hỗ trợ thông tin gì ạ? Đừng ngại đặt câu hỏi nhé!
+				</div>
+			</div>
+
+			<div class="chat-footer">
+				<input type="text" id="chatInput" placeholder="Nhập tin nhắn..." onkeypress="handleChatKeyPress(event)">
+				<button onclick="sendChatMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

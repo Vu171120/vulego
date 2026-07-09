@@ -1,0 +1,427 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Untitled Document</title>
+	<link href="styles/dinhdang.css" type="text/css" rel="stylesheet">
+	<script src="../scripts/taitrang.js" type="text/javascript"></script>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+	<div class="topbar">
+		<marquee behavior="scroll" direction="left" scrollamount="6">
+			MIỄN PHÍ VẬN CHUYỂN CHO ĐƠN HÀNG LEGO TỪ 2.000.000Đ! 🔥 HÀNG CHÍNH HÃNG NGUYÊN SEAL BOX NHẬP KHẨU 100%! 🔥 ĐỔI TRẢ TRONG 7 NGÀY
+		</marquee>
+    </div>
+
+	<header>
+        <a href="../index.html" class="logo" aria-label="Về trang chủ">
+            <img src="../images/logo.jpg" alt="LEGO Logo">
+            <h2>VU Lego</h2>
+        </a>
+
+        <nav>
+            <a href="../index.html">Trang chủ</a>
+			<a href="../gioi thieu/gioithieu.html">Giới thiệu</a>
+            <a href="../san pham/sanpham.html">Sản phẩm</a>
+			<a href="../khuyen mai/khuyenmai.html">Khuyến mãi</a>
+            <a href="#account-section">Tài khoản</a>
+			<a href="../lienhe/lienhe.html">Liên hệ</a>
+            
+        </nav>
+
+        <div class="icons">
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Tìm sản phẩm LEGO..." onkeypress="handleSearchKeyPress(event)">
+                <i class="fa-solid fa-magnifying-glass" onclick="searchProduct()"></i>
+            </div>
+
+            <div class="cart" onclick="toggleCartModal(true)">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <div class="cart-count" id="cartCount">0</div>
+            </div>
+            <div class="header-account-nav">
+    <div id="header-guest-zone" class="account-zone">
+        <a href="#account-section" onclick="gotoAccount(); switchTab('login');" class="nav-login-btn">
+            <i class="fa-solid fa-user"></i> Đăng Nhập
+        </a>
+    </div>
+
+    <div id="header-user-zone" class="account-zone" style="display: none;">
+        <div class="user-profile-toggle" onclick="toggleDropdownMenu()">
+            <div class="user-avatar-mini">🤖</div> 
+            <span id="header-username-display" class="user-name-mini">Thành viên VIP</span>
+            <i class="fa-solid fa-chevron-down arrow-icon"></i>
+        </div>
+        
+        <ul class="account-dropdown-menu" id="accountDropdown">
+            <li><a href="#account-section" onclick="gotoAccount(); changePanel(0, 'profile');"><i class="fa-solid fa-id-card"></i> Hồ sơ cá nhân</a></li>
+            <li><a href="#account-section" onclick="gotoAccount(); changePanel(1, 'orders');"><i class="fa-solid fa-box-open"></i> Đơn hàng của tôi</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a href="#!" onclick="executeLogout()"><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</a></li>
+        </ul>
+    </div>
+</div>
+        </div>
+    </header>
+	
+	<div class="cart-modal" id="cartModal">
+        <div class="cart-popup">
+            <span class="close-cart" onclick="toggleCartModal(false)"><i class="fa-solid fa-xmark"></i></span>
+            <h2><i class="fa-solid fa-cart-shopping"></i> Giỏ hàng của bạn</h2>
+            <div class="cart-items-list" id="cartItemsList">
+                <p style="text-align: center; color: #999; margin-top: 20px;">Giỏ hàng trống</p>
+            </div>
+            
+            <div class="cart-voucher-section">
+                <div class="voucher-input-group">
+                    <input type="text" id="couponCodeInput" placeholder="Nhập mã giảm giá...">
+                    <button onclick="applyManualVoucher()">Áp dụng</button>
+                </div>
+                <div class="quick-vouchers">
+                    <small>Gợi ý:</small>
+                    <span class="quick-voucher-tag" onclick="applyQuickVoucher('LEGOBRICK30')">30%</span>
+                    <span class="quick-voucher-tag" onclick="applyQuickVoucher('LEGOTOANSAN15')">15%</span>
+                    <span class="quick-voucher-tag" onclick="applyQuickVoucher('LEGOTECHNIC500')">500K</span>
+                </div>
+                <div id="voucherMessage" class="voucher-msg"></div>
+            </div>
+
+            <div class="cart-total-wrapper">
+                <div class="total-line">Tạm tính: <span id="cartSubtotal">0đ</span></div>
+                <div class="total-line discount-line">Giảm giá (<span id="activeVoucherCode">Không</span>): <span id="cartDiscountPrice" class="discount-value">0đ</span></div>
+                <div class="total-line grand-total">Tổng cộng: <span id="cartTotalPrice">0đ</span></div>
+            </div>
+            <button class="checkout-btn" onclick="checkout()"><i class="fa-solid fa-credit-card"></i> Thanh toán ngay</button>
+        </div>
+    </div>
+	
+	<div class="account-page-wrapper" id="account-section">
+		
+		<div class="auth-card" id="authContainer">
+			<div class="auth-showcase">
+				<div class="showcase-brand">
+					<img src="../images/logo.jpg" alt="Logo" onerror="this.src='https://images.unsplash.com/photo-1585366119957-e5733be3c18d?q=80&w=150'">
+					<h2>VU LEGO CLUB</h2>
+				</div>
+				<div class="showcase-mid">
+					<h3>Khám phá đặc quyền Brick-Fan</h3>
+					<p>Tích lũy điểm thưởng, lưu kho trọn đời và mở khóa các set LEGO giới hạn dành riêng cho thành viên VIP.</p>
+				</div>
+				<div class="showcase-foot">
+					<small>© 2026 Vu Lego System. Toàn bộ quyền được bảo lưu.</small>
+				</div>
+			</div>
+
+			<div class="auth-form-area">
+				<div class="auth-tabs">
+					<button class="auth-tab-trigger active" onclick="toggleAuth('login')">Đăng nhập</button>
+					<button class="auth-tab-trigger" onclick="toggleAuth('register')">Đăng ký thành viên</button>
+				</div>
+
+				<div class="auth-view active" id="viewLogin">
+					<div class="modern-form-grid" style="grid-template-columns: 1fr;">
+						<div class="input-block">
+							<label><i class="fa-regular fa-user"></i> Tài khoản đăng nhập</label>
+							<input type="text" id="txtUser" placeholder="Nhập tài khoản của bạn...">
+						</div>
+						<div class="input-block">
+							<label><i class="fa-solid fa-lock"></i> Mật khẩu bảo mật</label>
+							<input type="password" id="txtPass" placeholder="••••••••">
+						</div>
+					</div>
+					<button class="btn-premium" style="width: 100%; margin-top: 20px;" onclick="executeLogin()">
+						Đăng nhập <i class="fa-solid fa-arrow-right-to-bracket"></i>
+					</button>
+				</div>
+
+				<div class="auth-view" id="viewRegister">
+					<div class="modern-form-grid" style="grid-template-columns: 1fr;">
+						<div class="input-block">
+							<label><i class="fa-regular fa-user"></i> Tên tài khoản mới</label>
+							<input type="text" id="txtRegUser" placeholder="Ví dụ: legofan2026">
+						</div>
+						<div class="input-block">
+							<label><i class="fa-solid fa-phone"></i> Số điện thoại</label>
+							<input type="text" id="txtRegPhone" placeholder="Nhập số điện thoại...">
+						</div>
+						<div class="input-block">
+							<label><i class="fa-solid fa-lock"></i> Mật khẩu bảo mật</label>
+							<input type="password" id="txtRegPass" placeholder="Tối thiểu 6 ký tự">
+						</div>
+					</div>
+					<button class="btn-premium" style="width: 100%; background: #475569; margin-top: 20px;" onclick="registerAccount()">
+						Đăng ký <i class="fa-solid fa-circle-check"></i>
+					</button>
+				</div>
+			</div>
+		</div>
+
+		<div class="premium-dashboard" id="dashboardContainer" style="display: none;">
+			<aside class="dashboard-nav-card">
+				<div class="vip-user-zone">
+					<div class="vip-avatar-wrapper">
+						<div class="vip-avatar">🚀</div>
+						<div class="vip-badge">GOLD VIP</div>
+					</div>
+					<h4 id="lblDisplayUser">Tạ Ngọc Anh Vũ</h4>
+					<p style="font-size: 12px; opacity: 0.7; margin: 4px 0 15px 0;">Mã thẻ: #VULEGO-8892</p>
+					
+					<div class="wallet-card">
+						<span class="wallet-title"><i class="fa-solid fa-wallet"></i> Số dư ví Brick</span>
+						<h3 id="lblBalance">0 đ</h3>
+						<div class="wallet-buttons-group" style="display: flex; gap: 10px;">
+							<button class="btn-deposit-trigger" onclick="openDepositModal()" style="flex: 1;">
+								<i class="fa-solid fa-circle-plus"></i> Nạp tiền
+							</button>
+							<button class="btn-withdraw-trigger" onclick="openWithdrawalModal()" style="flex: 1; background: #06b6d4; color: white; border: none; padding: 12px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; transition: background 0.3s;">
+								<i class="fa-solid fa-circle-minus"></i> Rút tiền
+							</button>
+						</div>
+					</div>
+				</div>
+
+				<ul class="nav-menu-list">
+					<li class="nav-menu-item active" onclick="changePanel(0, 'profile')"><a href="#!"><i class="fa-regular fa-id-card"></i> Hồ sơ cá nhân</a></li>
+					<li class="nav-menu-item" onclick="changePanel(1, 'orders')"><a href="#!"><i class="fa-solid fa-cubes-stacked"></i> Lịch sử đơn hàng</a></li>
+					<li class="nav-menu-item" onclick="changePanel(2, 'vouchers')"><a href="#!"><i class="fa-solid fa-tags"></i> Kho ưu đãi / Voucher</a></li>
+					<li class="nav-menu-item logout-btn-item" onclick="executeLogout()"><a href="#!"><i class="fa-solid fa-arrow-right-from-bracket"></i> Đăng xuất</a></li>
+				</ul>
+			</aside>
+
+			<main class="dashboard-main-view">
+				<div class="view-panel active" id="panel-profile">
+					<h3>Thông tin tài khoản</h3>
+					<p class="sub-title-desc">Cập nhật thông tin cá nhân của bạn để nhận diện ưu đãi VIP thành viên.</p>
+					
+					<div class="modern-form-grid">
+						<div class="input-block">
+							<label>Họ và tên thành viên</label>
+							<input type="text" id="editFullName" value="">
+						</div>
+						<div class="input-block">
+							<label>Số điện thoại nhận hàng</label>
+							<input type="text" id="editPhone" value="">
+						</div>
+						<div class="input-block">
+							<label>Địa chỉ Email</label>
+							<input type="email" id="editEmail" value="" placeholder="Chưa cập nhật email">
+						</div>
+						<div class="input-block">
+							<label>Hạng thành viên</label>
+							<input type="text" value="Thành viên Gold VIP Premium" disabled style="background: #f8fafc; color: #94a3b8; cursor: not-allowed;">
+						</div>
+					</div>
+					<button class="btn-premium" style="margin-top: 20px;" onclick="updateProfile()">Cập nhật hồ sơ</button>
+				</div>
+
+				<div class="view-panel" id="panel-orders">
+					<h3>Đơn hàng gần đây</h3>
+					<p class="sub-title-desc">Theo dõi tiến độ vận chuyển các hộp LEGO của bạn.</p>
+					
+					<div id="accountOrderStore" style="display: flex; flex-direction: column; gap: 15px; margin-top: 15px;">
+						<!-- Orders will be rendered here dynamically -->
+					</div>
+				</div>
+				<div class="view-panel" id="panel-vouchers">
+    <h3>Kho Voucher độc quyền</h3>
+    <p class="sub-title-desc">Áp dụng các mã giảm giá sau tại bước thanh toán đơn hàng.</p>
+    
+    <div class="luxury-voucher-grid" id="accountVoucherStore">
+        
+        <div class="luxury-ticket">
+            <h4 style="margin:0; color:#b45309; font-size:16px;">LEGOKHAITRUONG</h4>
+            <p style="margin:4px 0 10px 0; font-size:13px; color:#78350f;">Giảm ngay 30% cho bộ sưu tập Technic</p>
+            <span style="font-size:10px; font-weight:700; background:#d97706; color:white; padding:3px 8px; border-radius:4px;">HẠN: 15/07/2026</span>
+            <span style="display:block; margin-top:8px; font-size:11px; font-weight:bold; color:green;">✅ SẴN SÀNG DÙNG</span>
+        </div>
+
+    </div>
+					
+</div>
+			</main>
+		</div>
+
+		<div class="deposit-modal" id="depositModal">
+			<div class="deposit-popup">
+				<span class="close-deposit" onclick="closeDepositModal()">&times;</span>
+				<h3><i class="fa-solid fa-building-columns"></i> Cổng Nạp Tiền Hệ Thống</h3>
+				<p style="font-size: 13px; color: #64748b; margin-bottom: 15px;">Chọn ngân hàng và số tiền bạn muốn nạp vào tài khoản.</p>
+				
+				<div class="input-block" style="margin-bottom: 15px;">
+					<label><i class="fa-solid fa-building-columns"></i> Chọn ngân hàng nạp tiền</label>
+					<select id="selectedDepositBank" style="width: 100%; padding: 12px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 14px; background: white; cursor: pointer;">
+						<option value="">-- Chọn ngân hàng --</option>
+						<option value="vietcombank">🏦 Vietcombank (VCB)</option>
+						<option value="techcombank">🏦 Techcombank (TCB)</option>
+						<option value="bidv">🏦 BIDV</option>
+						<option value="agribank">🏦 Agribank</option>
+						<option value="vib">🏦 VIB</option>
+						<option value="vpbank">🏦 VPBank</option>
+						<option value="mb">🏦 MBBank</option>
+						<option value="acb">🏦 ACB</option>
+						<option value="ocb">🏦 OCB</option>
+						<option value="hdbank">🏦 HDBank</option>
+						<option value="sacombank">🏦 Sacombank</option>
+						<option value="tp">🏦 Ngân hàng Tiên Phong</option>
+					</select>
+				</div>
+
+				<div class="input-block" style="margin-bottom: 15px;">
+					<label><i class="fa-solid fa-wallet"></i> Số tài khoản nạp tiền (Tài khoản của bạn)</label>
+					<input type="text" id="txtDepositBankAccount" placeholder="Nhập số tài khoản nguồn..." style="width: 100%; padding: 10px; border: 1px solid #e2e8f0; border-radius: 6px;">
+				</div>
+				
+				<div class="deposit-quick-grid">
+					<button onclick="selectDepositAmount(200000)">200.000đ</button>
+					<button onclick="selectDepositAmount(500000)">500.000đ</button>
+					<button onclick="selectDepositAmount(2000000)">2.000.000đ</button>
+					<button onclick="selectDepositAmount(5000000)">5.000.000đ</button>
+				</div>
+				
+				<div class="input-block" style="margin-top: 15px;">
+					<label>Hoặc nhập số tiền tùy chọn (VNĐ)</label>
+					<input type="number" id="txtDepositCustom" placeholder="Ví dụ: 100000">
+				</div>
+
+				<div style="background: #dbeafe; border-left: 4px solid #0284c7; padding: 12px; border-radius: 4px; margin-top: 15px; font-size: 12px; color: #0c4a6e;">
+					<i class="fa-solid fa-circle-info"></i> <strong>Lưu ý:</strong> Chọn ngân hàng và nhập số tài khoản của bạn để hoàn tất giao dịch nạp tiền.
+				</div>
+
+				<button class="btn-confirm-deposit" onclick="executeDeposit()">Xác nhận nạp tiền vào ví</button>
+			</div>
+		</div>
+
+		<div class="deposit-modal" id="withdrawalModal">
+			<div class="deposit-popup">
+				<span class="close-deposit" onclick="closeWithdrawalModal()">&times;</span>
+				<h3><i class="fa-solid fa-money-bill-transfer"></i> Cổng Rút Tiền Hệ Thống</h3>
+				<p style="font-size: 13px; color: #64748b; margin-bottom: 15px;">Chọn ngân hàng và số tiền bạn muốn rút từ tài khoản.</p>
+				
+				<div class="input-block" style="margin-bottom: 15px;">
+					<label><i class="fa-solid fa-building-columns"></i> Chọn ngân hàng rút tiền</label>
+					<select id="selectedBank" style="width: 100%; padding: 12px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 14px; background: white; cursor: pointer;">
+						<option value="">-- Chọn ngân hàng --</option>
+						<option value="vietcombank">🏦 Vietcombank (VCB)</option>
+						<option value="techcombank">🏦 Techcombank (TCB)</option>
+						<option value="bidv">🏦 BIDV</option>
+						<option value="agribank">🏦 Agribank</option>
+						<option value="vib">🏦 VIB</option>
+						<option value="vpbank">🏦 VPBank</option>
+						<option value="mb">🏦 MBBank</option>
+						<option value="acb">🏦 ACB</option>
+						<option value="ocb">🏦 OCB</option>
+						<option value="hdbank">🏦 HDBank</option>
+						<option value="sacombank">🏦 Sacombank</option>
+						<option value="tp">🏦 Ngân hàng Tiên Phong</option>
+					</select>
+				</div>
+
+				<div class="input-block" style="margin-bottom: 15px;">
+					<label><i class="fa-solid fa-id-card"></i> Số tài khoản ngân hàng</label>
+					<input type="text" id="txtBankAccount" placeholder="Nhập số tài khoản ngân hàng..." style="width: 100%; padding: 10px; border: 1px solid #e2e8f0; border-radius: 6px;">
+				</div>
+
+				<div class="input-block" style="margin-bottom: 15px;">
+					<label><i class="fa-solid fa-user"></i> Tên chủ tài khoản</label>
+					<input type="text" id="txtAccountName" placeholder="Nhập tên chủ tài khoản..." style="width: 100%; padding: 10px; border: 1px solid #e2e8f0; border-radius: 6px;">
+				</div>
+				
+				<div class="deposit-quick-grid">
+					<button onclick="selectWithdrawalAmount(200000)">200.000đ</button>
+					<button onclick="selectWithdrawalAmount(500000)">500.000đ</button>
+					<button onclick="selectWithdrawalAmount(2000000)">2.000.000đ</button>
+					<button onclick="selectWithdrawalAmount(5000000)">5.000.000đ</button>
+				</div>
+				
+				<div class="input-block" style="margin-top: 15px;">
+					<label>Hoặc nhập số tiền tùy chọn (VNĐ)</label>
+					<input type="number" id="txtWithdrawalCustom" placeholder="Ví dụ: 100000" min="0">
+				</div>
+
+				<div style="background: #fef3c7; border-left: 4px solid #f59e0b; padding: 12px; border-radius: 4px; margin-top: 15px; font-size: 12px; color: #92400e;">
+					<i class="fa-solid fa-circle-info"></i> <strong>Lưu ý:</strong> Số tiền rút phải nhỏ hơn hoặc bằng số dư ví Brick hiện tại. Kiểm tra kỹ thông tin ngân hàng trước khi rút.
+				</div>
+
+				<button class="btn-confirm-deposit" onclick="executeWithdrawal()" style="background: #06b6d4; margin-top: 15px;">Xác nhận rút tiền từ ví</button>
+			</div>
+		</div>
+
+	</div>
+	
+	<footer class="footer-container">
+		<div class="footer-content">
+			<!-- Cột 1: Thông tin cửa hàng & Liên hệ -->
+			<div class="footer-column info-col">
+				<h3><i class="fa-solid fa-store"></i> VU LEGO SHOP</h3>
+				<p class="shop-slogan">Thế Giới Đam Mê LEGO - Hàng chính hãng nguyên seal box nhập khẩu 100%.</p>
+				<ul class="contact-list">
+					<li><i class="fa-solid fa-user"></i> <strong>Chủ sở hữu:</strong> Tạ Ngọc Anh Vũ (Lớp: CD25TKDH1)</li>
+					<li><i class="fa-solid fa-location-dot"></i> <strong>Địa chỉ:</strong> 89 Trần Văn Hoàng, Q. Tân Bình, TP. Hồ Chí Minh</li>
+					<li><i class="fa-solid fa-phone"></i> <strong>Hotline:</strong> <a href="tel:0792094715">0792.094.715</a></li>
+					<li><i class="fa-solid fa-globe"></i> <strong>Đối tác:</strong> <a href="https://www.lego.com" target="_blank">Lego.com</a></li>
+				</ul>
+			</div>
+
+			
+			<!-- Cột 2: Bản đồ Google Map -->
+			<div class="footer-column map-col">
+				<h3><i class="fa-solid fa-map-location-dot"></i> BẢN ĐỒ</h3>
+				<div class="google-map">
+					<!-- Bản đồ nhúng Google Map tại khu vực Trần Văn Hoàng, Tân Bình -->
+					<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.4237149026336!2d106.65171737469722!3d10.778824159146931!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752ec778403987%3A0x7d35efefcb2ba3f7!2zODkgVHLhuqduIFbEg24gSG_DoG5nLCBQaMaw4budbmcgOSwgVMOibiBCw6BuaCwgSOG7kyBDaMOtIE1pbmgsIFZp4buHdCBOYW0!5e0!3m2!1svi!2s!4v1718567890000!3m2!1svi!2s" width="100%" height="150" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+				</div>
+			</div>
+			
+			<!-- Cột 3: Mã QR thanh toán / tư vấn -->
+			<div class="footer-column qr-col">
+				<h3><i class="fa-solid fa-qrcode"></i> KẾT NỐI / THANH TOÁN</h3>
+				<p>Quét mã để liên hệ Zalo hoặc thanh toán nhanh:</p>
+				<div class="qr-code-wrapper">
+					<!-- Bạn có thể thay thế ảnh qr-code.png bằng đường dẫn ảnh QR thật của bạn -->
+					<a href="https://www.facebook.com/ty.babynight" target="_blank"><img src="../images/myqr.png" alt="Mã QR Vu Lego Shop" class="qr-img" ></a>
+					<img src="../images/QRzalo.png" alt="Mã QR Vu Lego Shop" class="qrzalo-img"> 
+				</div>
+			</div>
+		</div>
+		
+		<div class="footer-bottom">
+			<p>&copy; 2026 Vu Lego Shop. All Rights Reserved. Thiết kế bởi Vũ.</p>
+		</div>
+	</footer>
+	<div class="back-to-top" id="backToTopBtn" onclick="scrollToTop()">
+   		 <i class="fa-solid fa-arrow-up"></i>
+	</div>
+	<div class="chatbot-container" id="chatbotContainer">
+		<div class="chatbot-toggle" onclick="toggleChatbot(true)">
+			<i class="fa-solid fa-comments"></i>
+			<span class="chat-badge">1</span>
+		</div>
+
+		<div class="chat-box" id="chatBox">
+			<div class="chat-header">
+				<div class="bot-info">
+					<div class="bot-avatar">🤖</div>
+					<div>
+						<h4>Vu Lego Bot</h4>
+						<p><span class="online-dot"></span> Trực tuyến</p>
+					</div>
+				</div>
+				<span class="close-chat" onclick="toggleChatbot(false)">&times;</span>
+			</div>
+			
+			<div class="chat-content" id="chatContent">
+				<div class="message bot-msg">
+					Chào bạn! Mình là trợ lý ảo của Vu Lego Shop. Bạn cần mình hỗ trợ thông tin gì ạ? Đừng ngại đặt câu hỏi nhé!
+				</div>
+			</div>
+
+			<div class="chat-footer">
+				<input type="text" id="chatInput" placeholder="Nhập tin nhắn..." onkeypress="handleChatKeyPress(event)">
+				<button onclick="sendChatMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+			</div>
+		</div>
+	</div>
+</body>
+</html>
